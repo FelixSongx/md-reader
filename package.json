@@ -1,6 +1,6 @@
 {
   "name": "md-reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Simple Markdown Reader (PDF-like)",
   "main": "main.js",
   "author": {
@@ -52,7 +52,9 @@
       }
     ],
     "linux": {
-      "target": ["deb"],
+      "target": [
+        "deb"
+      ],
       "category": "Office",
       "icon": "icon.png",
       "synopsis": "PDF-like Markdown reader",
@@ -60,11 +62,23 @@
     },
     "deb": {
       "maintainer": "yongli <sylxingkong@gmail.com>",
-      "depends": ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0"],
-      "fpm": ["--after-install=build/after-install.sh"]
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0"
+      ],
+      "fpm": [
+        "--after-install=build/after-install.sh"
+      ]
     },
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "icon": "icon.png"
     },
     "nsis": {
