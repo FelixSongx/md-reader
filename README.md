@@ -1,17 +1,23 @@
 # MD Reader
 
-一个极简的 Markdown 阅读器，UI 模仿 PDF：A4 纸张、页面阴影、`**加粗**` 显示为粉色、`` `inline code` `` 显示为粉色胶囊、二级以下标题为青色。基于 Electron，目前仅打包 Linux `.deb`。
+一个极简的 Markdown 阅读器，UI 模仿 PDF：A4 纸张、页面阴影、`**加粗**` 显示为粉色、`` `inline code` `` 显示为粉色胶囊、二级以下标题为青色。基于 Electron。
 
-![preview](https://img.shields.io/badge/platform-linux-blue) ![electron](https://img.shields.io/badge/electron-33-47848f)
+![platform](https://img.shields.io/badge/platform-linux%20%7C%20windows-blue) ![electron](https://img.shields.io/badge/electron-33-47848f)
 
 ## 安装
 
-从 [Releases](https://github.com/EvanSong5525/md-reader/releases) 下载最新的 `md-reader_*.deb`，然后：
+从 [Releases](https://github.com/EvanSong5525/md-reader/releases) 下载对应平台的安装包。
+
+### Linux (.deb，Ubuntu/Debian)
 
 ```bash
-sudo dpkg -i md-reader_1.0.0_amd64.deb
+sudo dpkg -i md-reader_*_amd64.deb
 sudo apt -f install   # 如有依赖缺失
 ```
+
+### Windows (.exe)
+
+下载 `md-reader-Setup-*.exe`，双击执行。安装完成后右键任意 `.md` 文件 → 打开方式 → 选 MD Reader → 「始终」即可。
 
 安装包会自动：
 
@@ -66,9 +72,24 @@ npm install
 # 开发模式（热启动）
 npm start
 
-# 打 .deb
-npm run build
-# 产物在 dist/md-reader_<version>_amd64.deb
+# 打 Linux .deb
+npm run build:linux
+# 产物：dist/md-reader_<version>_amd64.deb
+
+# 打 Windows .exe（需在 Windows 上执行；或在 Linux 上装 wine64 + mono-devel）
+npm run build:win
+# 产物：dist/md-reader-Setup-<version>.exe
+```
+
+## 自动发布（CI）
+
+`.github/workflows/release.yml` 已配置：推送 `v*` tag 时，GitHub Actions 会同时在 `ubuntu-latest` 和 `windows-latest` 上构建，并自动上传到匹配的 Release。
+
+```bash
+# 发新版本
+npm version patch        # 把 1.0.0 → 1.0.1，自动打 tag
+git push && git push --tags
+# 在 https://github.com/EvanSong5525/md-reader/actions 看构建进度
 ```
 
 ## 项目结构
