@@ -1,0 +1,60 @@
+{
+  "name": "md-reader",
+  "version": "1.0.0",
+  "description": "Simple Markdown Reader (PDF-like)",
+  "main": "main.js",
+  "author": {
+    "name": "yongli",
+    "email": "sylxingkong@gmail.com"
+  },
+  "homepage": "https://example.local/md-reader",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --linux deb"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "marked": "^14.1.0"
+  },
+  "build": {
+    "appId": "com.yongli.mdreader",
+    "productName": "md-reader",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.html",
+      "renderer.js",
+      "node_modules/**/*"
+    ],
+    "linux": {
+      "target": ["deb"],
+      "category": "Office",
+      "icon": "icon.png",
+      "synopsis": "PDF-like Markdown reader",
+      "description": "Open and read Markdown files with PDF-like layout.",
+      "fileAssociations": [
+        {
+          "ext": "md",
+          "name": "Markdown Document",
+          "mimeType": "text/markdown",
+          "role": "Viewer"
+        },
+        {
+          "ext": "markdown",
+          "name": "Markdown Document",
+          "mimeType": "text/markdown",
+          "role": "Viewer"
+        }
+      ]
+    },
+    "deb": {
+      "maintainer": "yongli <sylxingkong@gmail.com>",
+      "depends": ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0"],
+      "fpm": ["--after-install=build/after-install.sh"]
+    }
+  }
+}
