@@ -25,6 +25,7 @@
     "electron-builder": "^25.0.0"
   },
   "dependencies": {
+    "katex": "^0.18.1",
     "marked": "^14.1.0"
   },
   "build": {
