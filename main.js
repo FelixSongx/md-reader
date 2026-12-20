@@ -110,7 +110,19 @@ ipcMain.handle('pick-file', async () => {
   return readMarkdown(r.filePaths[0]);
 });
 
+ipcMain.handle('refresh-file', (_e, filePath) => {
+  // Only re-read paths that look like documents we would have opened
+  if (typeof filePath !== 'string' || !/\.(md|markdown|txt)$/i.test(filePath)) {
+    return { ok: false, error: '无效的文件路径' };
+  }
+  return readMarkdown(filePath);
+});
+
 ipcMain.handle('open-external', (_e, url) => shell.openExternal(url));
+
+function sendAction(action) {
+  if (mainWindow) mainWindow.webContents.send('menu-action', action);
+}
 
 function buildMenu() {
   const isMac = process.platform === 'darwin';
@@ -129,6 +141,8 @@ function buildMenu() {
             if (!r.canceled && r.filePaths[0]) openFileInWindow(r.filePaths[0]);
           },
         },
+        { label: '刷新', accelerator: 'CmdOrCtrl+R', click: () => sendAction('refresh') },
+        { label: '导出 PDF', accelerator: 'CmdOrCtrl+P', click: () => sendAction('print') },
         { type: 'separator' },
         { role: isMac ? 'close' : 'quit', label: '退出' },
       ],
@@ -136,7 +150,30 @@ function buildMenu() {
     {
       label: '视图',
       submenu: [
-        { role: 'reload', label: '重新加载' },
+        {
+          id: 'dark', label: '暗色模式', type: 'checkbox',
+          accelerator: 'CmdOrCtrl+Shift+D',
+          click: () => sendAction('toggle-theme'),
+        },
+        {
+          id: 'toc', label: '目录', type: 'checkbox', checked: true,
+          accelerator: 'CmdOrCtrl+B',
+          click: () => sendAction('toggle-toc'),
+        },
+        {
+          id: 'source', label: '阅读原文', type: 'checkbox',
+          accelerator: 'CmdOrCtrl+U',
+          click: () => sendAction('toggle-source'),
+        },
+        {
+          label: '页面宽度',
+          submenu: [
+            { label: '铺满窗口', click: () => sendAction('width-fit') },
+            { label: '加宽 (+20mm)', click: () => sendAction('width-inc') },
+            { label: '变窄 (−20mm)', click: () => sendAction('width-dec') },
+          ],
+        },
+        { type: 'separator' },
         { role: 'zoomIn', label: '放大' },
         { role: 'zoomOut', label: '缩小' },
         { role: 'resetZoom', label: '实际大小' },
@@ -147,3 +184,21 @@ function buildMenu() {
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
+
+// Renderer keeps the checkbox states in sync (theme / TOC visibility)
+ipcMain.on('menu-state', (_e, state) => {
+  const menu = Menu.getApplicationMenu();
+  if (!menu || !state) return;
+  if (typeof state.dark === 'boolean') {
+    const item = menu.getMenuItemById('dark');
+    if (item) item.checked = state.dark;
+  }
+  if (typeof state.toc === 'boolean') {
+    const item = menu.getMenuItemById('toc');
+    if (item) item.checked = state.toc;
+  }
+  if (typeof state.source === 'boolean') {
+    const item = menu.getMenuItemById('source');
+    if (item) item.checked = state.source;
+  }
+});

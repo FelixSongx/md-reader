@@ -2,6 +2,8 @@
 
 一个极简的 Markdown 阅读器，UI 模仿 PDF：A4 纸张、页面阴影、`**加粗**` 显示为粉色、`` `inline code` `` 显示为粉色胶囊、二级以下标题为青色。基于 Electron。
 
+支持暗色模式（菜单「视图」，默认跟随系统）、可调页面宽度（默认铺满窗口，「视图 → 页面宽度」可切换为固定 mm 宽度）、右侧目录栏（h1–h4，随阅读位置自动高亮跳转，Ctrl+B 折叠）、`Ctrl+F` 页内搜索（高亮 + 上下跳转）、「视图 → 阅读原文」切换显示原始 Markdown 文本（可选中复制，Ctrl+U）、「文件 → 刷新」重新读盘并恢复滚动位置，以及 CodeBuddy 导出 JSON 块（`{"type":"reasoning",...}`）自动解码为引用块。Markdown 里的相对路径图片会按文件所在目录解析显示（网络图片、`data:` 图片不受影响）。
+
 ![platform](https://img.shields.io/badge/platform-linux%20%7C%20windows-blue) ![electron](https://img.shields.io/badge/electron-33-47848f)
 
 ## 安装
@@ -49,10 +51,15 @@ xdg-mime default md-reader.desktop text/markdown
 | 操作 | 快捷键 |
 |---|---|
 | 打开文件 | `Ctrl+O` |
+| 刷新（重新读盘） | `Ctrl+R` |
+| 导出 PDF | `Ctrl+P` |
+| 页内搜索 | `Ctrl+F`（`Enter`/`Shift+Enter` 跳转，`Esc` 关闭） |
+| 暗色模式 | `Ctrl+Shift+D` |
+| 目录折叠/展开 | `Ctrl+B` |
+| 阅读原文（可复制源文本） | `Ctrl+U` |
 | 放大 / 缩小 | `Ctrl+=` / `Ctrl+-` |
 | 实际大小 | `Ctrl+0` |
 | 全屏 | `F11` |
-| 导出 PDF | 工具栏「导出 PDF」按钮 |
 
 ## 卸载
 
